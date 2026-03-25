@@ -1,0 +1,352 @@
+/* static/editor.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #1a1a2e;
+    color: #ffffff;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.editor-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+header {
+    background: #16213e;
+    padding: 15px 20px;
+    border-bottom: 2px solid #0f3460;
+}
+
+header h1 {
+    color: #4cc9f0;
+    margin-bottom: 15px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.tool-btn {
+    background: #0f3460;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.tool-btn:hover {
+    background: #1a5d9c;
+    transform: translateY(-2px);
+}
+
+.tool-btn:active {
+    transform: translateY(0);
+}
+
+.tool-btn.active {
+    background: #4cc9f0;
+    box-shadow: 0 0 10px rgba(76, 201, 240, 0.5);
+}
+
+#mapName {
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: 2px solid #4cc9f0;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 14px;
+    flex-grow: 1;
+    max-width: 200px;
+}
+
+.main-content {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 250px;
+    background: #0f3460;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+.tools-panel h3 {
+    color: #4cc9f0;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.tool-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tool-group .tool-btn {
+    width: 100%;
+    text-align: left;
+    justify-content: flex-start;
+}
+
+.properties-panel {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px;
+    border-radius: 5px;
+    min-height: 150px;
+}
+
+.property-group {
+    margin: 10px 0;
+}
+
+.property-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    color: #ccc;
+}
+
+.property-group input, .property-group select, .property-group textarea {
+    width: 100%;
+    padding: 5px;
+    border-radius: 3px;
+    border: 1px solid #444;
+    background: rgba(0, 0, 0, 0.3);
+    color: white;
+}
+
+.property-group textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+.canvas-container {
+    flex: 1;
+    position: relative;
+    background: #0a0a1a;
+    overflow: hidden;
+}
+
+#editorCanvas {
+    display: block;
+    background: #0a0a1a;
+    cursor: crosshair;
+}
+
+.canvas-controls {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.control-btn {
+    width: 35px;
+    height: 35px;
+    background: rgba(15, 52, 96, 0.8);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.status-bar {
+    background: #16213e;
+    padding: 8px 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #aaa;
+    border-top: 1px solid #0f3460;
+}
+
+/* Canvas styles */
+.wall-object {
+    fill: #2c3e50;
+    stroke: #34495e;
+    stroke-width: 1;
+}
+
+.spawn-point {
+    fill: #27ae60;
+    stroke: #2ecc71;
+    stroke-width: 2;
+}
+
+.task-point {
+    fill: #f39c12;
+    stroke: #f1c40f;
+    stroke-width: 2;
+}
+
+.vent-point {
+    fill: #9b59b6;
+    stroke: #8e44ad;
+    stroke-width: 2;
+}
+
+.selected {
+    stroke: #e74c3c;
+    stroke-width: 3;
+    filter: drop-shadow(0 0 5px #e74c3c);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .main-content {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        height: auto;
+    }
+    
+    .tools-panel, .layers-panel {
+        flex: 1;
+        min-width: 200px;
+    }
+    
+    #editorCanvas {
+        height: 60vh;
+    }
+}/* Кнопки действий - ИСПРАВЛЕННЫЕ СТИЛИ */
+.action-buttons {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.action-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: auto;
+}
+
+.left-column {
+    align-items: flex-start;
+    margin-left: 20px;
+}
+
+.right-column {
+    align-items: flex-end;
+    margin-right: 20px;
+}
+
+.action-btn {
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    color: #000;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    min-width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 5px;
+}
+
+.action-btn:hover {
+    background: rgba(255, 255, 255, 1);
+    transform: scale(1.1);
+}
+
+.action-btn:active {
+    transform: scale(0.95);
+}
+
+.action-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Специфичные стили для каждой кнопки */
+#killBtn {
+    background: rgba(255, 71, 84, 0.9);
+    color: white;
+}
+
+#reportBtn {
+    background: rgba(76, 201, 240, 0.9);
+    color: white;
+}
+
+#emergencyBtn {
+    background: rgba(255, 71, 84, 0.9);
+    color: white;
+    font-size: 20px;
+}
+
+#ventBtn {
+    background: rgba(155, 89, 182, 0.9);
+    color: white;
+}
+
+#sabotageBtn {
+    background: rgba(231, 76, 60, 0.9);
+    color: white;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+    .action-buttons {
+        bottom: 10px;
+    }
+    
+    .action-btn {
+        min-width: 50px;
+        height: 50px;
+        font-size: 12px;
+    }
+    
+    .left-column {
+        margin-left: 10px;
+    }
+    
+    .right-column {
+        margin-right: 10px;
+    }
+    
+    #emergencyBtn {
+        font-size: 16px;
+    }
+}
+

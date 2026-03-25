@@ -1,0 +1,1126 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #1a1a2e;
+    color: white;
+    overflow: hidden;
+    user-select: none;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Экраны */
+.screen {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* Главное меню */
+#mainMenu.active {
+    justify-content: center;
+}
+
+.menu-container {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 2px solid #ff4754;
+    width: 90%;
+    max-width: 400px;
+}
+
+.menu-container h1 {
+    color: #ff4754;
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 10px rgba(255, 71, 84, 0.5);
+}
+
+.input-group {
+    margin: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+input {
+    padding: 0.8rem;
+    font-size: 1.1rem;
+    border: 2px solid #ff4754;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    width: 100%;
+}
+
+.menu-btn {
+    background: #ff4754;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 0.5rem 0;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+
+.menu-btn:hover {
+    background: #ff3744;
+}
+
+.join-section {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Лобби */
+#lobby.active {
+    justify-content: center;
+}
+
+.lobby-container {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 2px solid #4cc9f0;
+    width: 90%;
+    max-width: 400px;
+}
+
+.lobby-container h2 {
+    color: #4cc9f0;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.map-info {
+    text-align: center;
+    color: #4cc9f0;
+    margin-bottom: 1rem;
+}
+
+.player-list {
+    margin: 1rem 0;
+    max-height: 200px;
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 0.5rem;
+}
+
+.player-item {
+    padding: 0.5rem;
+    margin: 0.25rem 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+}
+
+.player-color {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.lobby-btn {
+    background: #4cc9f0;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    margin: 0.5rem 0;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.lobby-btn:disabled {
+    background: #666;
+    cursor: not-allowed;
+}
+
+/* Экран раскрытия ролей */
+#roleReveal {
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 2000;
+}
+
+.role-reveal-content {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 3rem;
+    border-radius: 20px;
+    border: 3px solid #4cc9f0;
+    max-width: 500px;
+    width: 90%;
+}
+
+.role-reveal-content h2 {
+    color: #4cc9f0;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.role-display {
+    margin: 2rem 0;
+}
+
+.role-reveal {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #4cc9f0;
+}
+
+.role-reveal.impostor {
+    color: #ff4754;
+}
+
+.role-description {
+    font-size: 1.2rem;
+    color: #ccc;
+    line-height: 1.5;
+}
+
+.countdown {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-top: 2rem;
+}
+
+/* Игра */
+#game.active {
+    justify-content: flex-start;
+    padding-top: 10px;
+}
+
+.game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#gameCanvas {
+    background: #0a0a1a;
+    border: 2px solid #ff4754;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Интерфейс игры */
+.game-ui {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 10px;
+    border-radius: 5px;
+    z-index: 10;
+    min-width: 200px;
+    max-width: 300px;
+}
+
+.player-info {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #444;
+}
+
+.role-info {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.role-info.crewmate {
+    color: #4cc9f0;
+}
+
+.role-info.impostor {
+    color: #ff4754;
+}
+
+.role-info.ghost {
+    color: #95a5a6;
+}
+
+.task-info {
+    font-size: 0.9rem;
+}
+
+.player-counter {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.task-list {
+    max-height: 150px;
+    overflow-y: auto;
+    font-size: 0.8rem;
+}
+
+.task-item {
+    margin: 3px 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.task-status {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.task-status.completed {
+    background: #00ff00;
+}
+
+.task-status.inprogress {
+    background: #4cc9f0;
+}
+
+.task-status.pending {
+    background: #ffff00;
+}
+
+/* Мини-карта */
+.mini-map {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 200px;
+    height: 150px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #4cc9f0;
+    border-radius: 5px;
+    z-index: 15;
+    display: none;
+}
+
+#miniMapCanvas {
+    width: 100%;
+    height: 100%;
+}
+
+/* Кнопки действий */
+.action-btn {
+    position: absolute;
+    z-index: 10;
+    border: none;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: opacity 0.3s;
+    display: none;
+}
+
+.action-btn:disabled {
+    cursor: not-allowed;
+}
+
+#killBtn {
+    bottom: 100px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: #ff4754;
+}
+
+#reportBtn {
+    bottom: 170px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: #4cc9f0;
+}
+
+#emergencyBtn {
+    bottom: 240px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: #ff4754;
+    font-size: 24px;
+}
+
+/* Мобильное управление */
+.mobile-controls {
+    display: none;
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    z-index: 10;
+    gap: 10px;
+}
+
+.d-pad {
+    display: grid;
+    grid-template-areas: 
+        ". up ."
+        "left . right"
+        ". down .";
+    gap: 5px;
+}
+
+.control-btn {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px solid white;
+    border-radius: 50%;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.control-btn.up { grid-area: up; }
+.control-btn.left { grid-area: left; }
+.control-btn.right { grid-area: right; }
+.control-btn.down { grid-area: down; }
+
+.mobile-action-btn {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 80px;
+    height: 80px;
+    background: rgba(76, 201, 240, 0.7);
+    border: 2px solid #4cc9f0;
+    border-radius: 50%;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    display: none;
+    z-index: 10;
+    touch-action: manipulation;
+}
+
+/* Модальные окна */
+.modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.95);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 2px solid #4cc9f0;
+    z-index: 1000;
+    min-width: 300px;
+    max-width: 90vw;
+    text-align: center;
+}
+
+.modal-content h3 {
+    margin-bottom: 1rem;
+    color: #4cc9f0;
+}
+
+.task-description {
+    margin: 1rem 0;
+    color: #ccc;
+}
+
+.task-progress {
+    margin: 1rem 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.progress-bar {
+    flex-grow: 1;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #4cc9f0;
+    width: 0%;
+    transition: width 0.3s;
+}
+
+.meeting-info {
+    margin: 1rem 0;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+.vote-select {
+    padding: 0.5rem;
+    font-size: 1rem;
+    border: 2px solid #4cc9f0;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    width: 100%;
+    margin: 1rem 0;
+}
+
+.vote-select option {
+    background: #1a1a2e;
+    color: white;
+}
+
+.impostor-win {
+    color: #ff4754;
+}
+
+.crewmate-win {
+    color: #4cc9f0;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+    .mobile-controls {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .mobile-action-btn {
+        display: block;
+    }
+    
+    #gameCanvas {
+        width: 95vw !important;
+        height: 60vh !important;
+    }
+    
+    .game-ui {
+        font-size: 14px;
+        top: 5px;
+        left: 5px;
+        padding: 8px;
+        min-width: 180px;
+    }
+    
+    .mini-map {
+        width: 150px;
+        height: 112px;
+    }
+    
+    .modal {
+        min-width: 90vw;
+        padding: 1rem;
+    }
+    
+    .role-reveal-content {
+        padding: 2rem;
+    }
+    
+    .role-reveal {
+        font-size: 2.5rem;
+    }
+    
+    .role-description {
+        font-size: 1.1rem;
+    }
+}
+
+/* Скрываем канвас в главном меню и лобби */
+#mainMenu #gameCanvas,
+#lobby #gameCanvas,
+#roleReveal #gameCanvas {
+    display: none;
+}
+
+/* Только в игре показываем канвас и мини-карту */
+#game.active #gameCanvas,
+#game.active .mini-map {
+    display: block;
+}
+/* Добавьте в static/style.css */
+
+/* Стили для чата */
+.chat-container {
+    margin: 1rem 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    padding: 0.5rem;
+}
+
+.chat-messages {
+    height: 150px;
+    overflow-y: auto;
+    margin-bottom: 0.5rem;
+    border: 1px solid #444;
+    border-radius: 5px;
+    padding: 0.5rem;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.chat-message {
+    margin: 0.25rem 0;
+    font-size: 0.9rem;
+}
+
+.chat-player {
+    font-weight: bold;
+    margin-right: 0.5rem;
+}
+
+.chat-text {
+    color: #ccc;
+}
+
+.chat-input {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.chat-input input {
+    flex-grow: 1;
+    padding: 0.5rem;
+    border: 1px solid #4cc9f0;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.chat-input button {
+    padding: 0.5rem 1rem;
+    background: #4cc9f0;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .chat-messages {
+        height: 100px;
+    }
+    
+    .chat-input {
+        flex-direction: column;
+    }
+}
+/* Добавляем стили для информации о сервере */
+.server-info {
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-left: 4px solid #4cc9f0;
+}
+
+.server-info h3 {
+    color: #4cc9f0;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.address-list {
+    margin: 10px 0;
+}
+
+.address-item {
+    padding: 5px;
+    margin: 2px 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+
+.connection-help {
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+
+.connection-help ol {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.connection-help li {
+    margin: 5px 0;
+}
+
+.server-stats {
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 5px;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.server-stats div {
+    margin: 5px 0;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .server-info {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+    
+    .address-item {
+        font-size: 0.8rem;
+    }
+    
+    .connection-help {
+        font-size: 0.8rem;
+    }
+}
+.dropbox-section {
+    margin: 15px 0;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+    text-align: center;
+}
+
+.dropbox-btn {
+    background: #0061ff;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    margin: 5px;
+}
+
+.dropbox-btn:hover {
+    background: #0050d0;
+}
+
+.dropbox-status {
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 5px;
+}
+
+/* Стили для редактора заданий */
+.task-gui-config {
+    border: 1px solid #4cc9f0;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+
+.task-gui-config h4 {
+    color: #4cc9f0;
+    margin-bottom: 10px;
+}
+
+.wire-item {
+    display: flex;
+    align-items: center;
+    margin: 5px 0;
+    padding: 5px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 3px;
+}
+
+.wire-color {
+    flex: 1;
+    margin-right: 5px;
+}
+
+.remove-wire {
+    background: #ff4754;
+    border: none;
+    color: white;
+    border-radius: 3px;
+    cursor: pointer;
+    padding: 2px 5px;
+}
+
+.property-group textarea {
+    width: 100%;
+    padding: 5px;
+    border-radius: 3px;
+    border: 1px solid #444;
+    background: rgba(0, 0, 0, 0.3);
+    color: white;
+    resize: vertical;
+    min-height: 60px;
+}
+
+.property-group select {
+    width: 100%;
+    padding: 5px;
+    border-radius: 3px;
+    border: 1px solid #444;
+    background: rgba(0, 0, 0, 0.3);
+    color: white;
+}
+.vent-message {
+    color: #9b59b6;
+    font-style: italic;
+}
+
+/* В static/editor.css */
+.property-group input[type="text"] {
+    width: 100%;
+    padding: 5px;
+    border-radius: 3px;
+    border: 1px solid #444;
+    background: rgba(0, 0, 0, 0.3);
+    color: white;
+}
+.lobby-btn.host-only {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.lobby-btn:not(.host-only) {
+    opacity: 1;
+    cursor: pointer;
+}
+#lobbyCode {
+    user-select: all;
+    cursor: text;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 5px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.lobby-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+/* Стили для чата голосования */
+#votingModal .chat-container {
+    margin: 10px 0;
+    max-height: 200px;
+}
+
+#votingModal .chat-messages {
+    height: 120px;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+    padding: 5px;
+    margin-bottom: 5px;
+}
+
+#votingModal .chat-input {
+    display: flex;
+    gap: 5px;
+}
+
+#votingModal .chat-input input {
+    flex-grow: 1;
+    padding: 5px;
+    font-size: 12px;
+}
+
+#votingModal .chat-input button {
+    padding: 5px 10px;
+    background: #4cc9f0;
+    border: none;
+    border-radius: 3px;
+    color: white;
+    cursor: pointer;
+}
+/* Стили для чата в модальных окнах */
+#meetingModal .chat-container,
+#votingModal .chat-container {
+    margin: 15px 0;
+    max-height: 200px;
+}
+
+#meetingModal .chat-messages,
+#votingModal .chat-messages {
+    height: 120px;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #444;
+}
+
+#meetingModal .chat-input,
+#votingModal .chat-input {
+    display: flex;
+    gap: 10px;
+}
+
+#meetingModal .chat-input input,
+#votingModal .chat-input input {
+    flex-grow: 1;
+    padding: 8px;
+    border: 1px solid #4cc9f0;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+#meetingModal .chat-input button,
+#votingModal .chat-input button {
+    padding: 8px 15px;
+    background: #4cc9f0;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+}
+.sabotage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.sabotage-btn {
+    padding: 15px;
+    background: #ff4754;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+.sabotage-btn:hover {
+    background: #ff3744;
+}
+/* Кнопки действий - ИСПРАВЛЕННЫЕ СТИЛИ */
+.action-buttons {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.action-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: auto;
+}
+
+.left-column {
+    align-items: flex-start;
+    margin-left: 20px;
+}
+
+.right-column {
+    align-items: flex-end;
+    margin-right: 20px;
+}
+
+.action-btn {
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    color: #000;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    min-width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 5px;
+}
+
+.action-btn:hover {
+    background: rgba(255, 255, 255, 1);
+    transform: scale(1.1);
+}
+
+.action-btn:active {
+    transform: scale(0.95);
+}
+
+.action-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Специфичные стили для каждой кнопки */
+#killBtn {
+    background: rgba(255, 71, 84, 0.9);
+    color: white;
+}
+
+#reportBtn {
+    background: rgba(76, 201, 240, 0.9);
+    color: white;
+}
+
+#emergencyBtn {
+    background: rgba(255, 71, 84, 0.9);
+    color: white;
+    font-size: 20px;
+}
+
+#ventBtn {
+    background: rgba(155, 89, 182, 0.9);
+    color: white;
+}
+
+#sabotageBtn {
+    background: rgba(231, 76, 60, 0.9);
+    color: white;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+    .action-buttons {
+        bottom: 10px;
+    }
+    
+    .action-btn {
+        min-width: 50px;
+        height: 50px;
+        font-size: 12px;
+    }
+    
+    .left-column {
+        margin-left: 10px;
+    }
+    
+    .right-column {
+        margin-right: 10px;
+    }
+    
+    #emergencyBtn {
+        font-size: 16px;
+    }
+}
+/* Кнопки действий - ИСПРАВЛЕННЫЕ СТИЛИ */
+.action-buttons {
+    position: absolute;
+    bottom: 120px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 10;
+}
+
+.action-row {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.action-btn {
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    color: #000;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.action-btn:hover {
+    background: rgba(255, 255, 255, 1);
+    transform: scale(1.1);
+}
+
+.action-btn:active {
+    transform: scale(0.95);
+}
+
+.action-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Специфичные стили для каждой кнопки */
+#killBtn {
+    background: rgba(255, 71, 84, 0.9);
+    color: white;
+}
+
+#reportBtn {
+    background: rgba(76, 201, 240, 0.9);
+    color: white;
+}
+
+#emergencyBtn {
+    background: rgba(255, 71, 84, 0.9);
+    color: white;
+    font-size: 20px;
+}
+
+#ventBtn {
+    background: rgba(155, 89, 182, 0.9);
+    color: white;
+}
+
+#sabotageBtn {
+    background: rgba(231, 76, 60, 0.9);
+    color: white;
+}
+
+/* Адаптация для мобильных */
+@media (max-width: 768px) {
+    .action-buttons {
+        bottom: 80px;
+        right: 10px;
+    }
+    
+    .action-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 12px;
+    }
+    
+    #emergencyBtn {
+        font-size: 16px;
+    }
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактор карт - Among Us Clone</title>
+    <link rel="stylesheet" href="/static/editor.css">
+</head>
+<body>
+    <div class="editor-container">
+        <header>
+            <h1>Редактор карт Among Us Clone</h1>
+            <div class="toolbar">
+                <button id="downloadBtn" class="tool-btn">⬇️ Скачать</button>
+                <button id="uploadBtn" class="tool-btn">⬆️ Загрузить файл</button>
+                <button id="newBtn" class="tool-btn">🆕 Новая карта</button>
+                <input type="text" id="mapName" placeholder="Название карты" value="Новая карта">
+                <input type="file" id="fileInput" accept=".json" style="display: none;">
+            </div>
+        </header>
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="tools-panel">
+                    <h3>Инструменты</h3>
+                    <div class="tool-group">
+                        <button class="tool-btn" data-tool="select">↖ Выделение</button>
+                        <button class="tool-btn" data-tool="wall">⬜ Стена</button>
+                        <button class="tool-btn" data-tool="spawn">📍 Точка спавна</button>
+                        <button class="tool-btn" data-tool="task">📝 Задание</button>
+                        <button class="tool-btn" data-tool="vent">💨 Вентиляция</button>
+                    </div>
+                    
+                    <div class="properties-panel">
+                        <h3>Размер карты</h3>
+                        <div class="property-group">
+                            <label>Ширина:</label>
+                            <input type="number" id="mapWidth" value="800" min="400" max="2000">
+                        </div>
+                        <div class="property-group">
+                            <label>Высота:</label>
+                            <input type="number" id="mapHeight" value="600" min="300" max="2000">
+                        </div>
+                        <button id="resizeMapBtn" class="tool-btn">Применить размер</button>
+                    </div>
+                    
+                    <div class="properties-panel">
+                        <h3>Свойства объекта</h3>
+                        <div id="propertiesContent">
+                            <p>Выберите объект для редактирования свойств</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="canvas-container">
+                <canvas id="editorCanvas" width="800" height="600"></canvas>
+                <div class="canvas-controls">
+                    <button id="zoomIn" class="control-btn">+</button>
+                    <button id="zoomOut" class="control-btn">-</button>
+                    <button id="resetView" class="control-btn">↺</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <span id="coordinates">X: 0, Y: 0</span>
+            <span id="selectedTool">Текущий инструмент: Выделение</span>
+            <span id="objectCount">Объектов: 0</span>
+            <span id="mapSize">Размер: 800x600</span>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+    <script src="/static/editor.js"></script>
+</body>
+</html>

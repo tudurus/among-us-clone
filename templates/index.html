@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .map-selector {
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+        }
+        
+        #mapSelect {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: 2px solid #4cc9f0;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            margin-top: 5px;
+        }
+        
+        .editor-link {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .editor-link a {
+            color: #4cc9f0;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        /* Стили для загрузки карты в лобби */
+        .map-upload-section {
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .map-upload-btn {
+            background: #0061ff;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            margin: 5px;
+        }
+    </style>
+    <title>Among Us Clone - Multiplayer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="mainMenu" class="screen active">
+        <div class="menu-container">
+            <h1>AMONG US CLONE</h1>
+            
+            <div class="input-group">
+                <input type="text" id="playerName" placeholder="Введите имя" maxlength="15" value="Player">
+            </div>
+            
+            <!-- Выбор карты -->
+            <div class="map-selector">
+                <label for="mapSelect">Выберите карту:</label>
+                <select id="mapSelect">
+                    <option value="Skeld">Skeld (по умолчанию)</option>
+                    <!-- Другие карты будут добавлены динамически -->
+                </select>
+            </div>
+            
+            <button id="createBtn" class="menu-btn">СОЗДАТЬ ЛОББИ</button>
+            
+            <div class="join-section">
+                <input type="text" id="roomCode" placeholder="КОД КОМНАТЫ" maxlength="6">
+                <button id="joinBtn" class="menu-btn">ПРИСОЕДИНИТЬСЯ</button>
+            </div>
+            
+            <div class="editor-link">
+                <a href="/editor" target="_blank">🖊️ Редактор карт</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Лобби -->
+<div id="lobby" class="screen">
+    <div class="lobby-container">
+        <h2>КОМНАТА: <span id="lobbyCode" style="user-select: all; cursor: text; background: rgba(255,255,255,0.1); padding: 5px; border-radius: 3px; display: inline-block;">XXXXXX</span></h2>
+        <div class="map-info">Карта: <span id="mapName">Skeld</span></div>
+        
+        <div id="mapUploadSection" class="map-upload-section" style="display: none;">
+            <p>Загрузить пользовательскую карту:</p>
+            <input type="file" id="mapFileInput" accept=".json" style="display: none;">
+            <button id="uploadMapBtn" class="map-upload-btn">Выбрать файл карты</button>
+            <div id="mapUploadStatus" class="dropbox-status"></div>
+        </div>
+        
+        <div id="playerList" class="player-list"></div>
+        <div class="lobby-controls">
+            <button id="startBtn" class="lobby-btn">НАЧАТЬ ИГРУ</button>
+            <button id="leaveBtn" class="lobby-btn">ПОКИНУТЬ ЛОББИ</button>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Экран раскрытия ролей -->
+    <div id="roleReveal" class="screen">
+        <div class="role-reveal-content">
+            <h2>ВАША РОЛЬ</h2>
+            <div class="role-display">
+                <div id="revealedRole" class="role-reveal">ЧЛЕН ЭКИПАЖА</div>
+                <div id="roleDescription" class="role-description">
+                    Выполняйте задания и избегайте предателей<br>Выживите любой ценой!
+                </div>
+            </div>
+            <div class="countdown">Игра начнется через <span id="countdown">3</span></div>
+        </div>
+    </div>
+
+    <!-- Игра -->
+    <div id="game" class="screen">
+        <div class="game-container">
+            <canvas id="gameCanvas"></canvas>
+            
+            <!-- Интерфейс игры -->
+            <div class="game-ui">
+                <div class="player-info">
+                    <div class="role-info">Роль: <span id="playerRole">crewmate</span></div>
+                    <div class="task-info">Задания: <span id="tasksCompleted">0</span>/<span id="totalTasks">0</span></div>
+                </div>
+                <div class="player-counter">
+                    Игроков: <span id="playerCount">0</span> | Живых: <span id="aliveCount">0</span>
+                </div>
+                <div class="task-list" id="taskList"></div>
+            </div>
+
+            <!-- Мини-карта -->
+            <div id="miniMapContainer" class="mini-map">
+                <canvas id="miniMapCanvas"></canvas>
+            </div>
+<!--управление-->
+<div class="action-buttons">
+    <div class="action-row top-row">
+        <button id="killBtn" class="action-btn">УБИТЬ</button>
+        <button id="reportBtn" class="action-btn">📋 РЕПОРТ</button>
+        <button id="emergencyBtn" class="action-btn">🚨</button>
+    </div>
+    <div class="action-row bottom-row">
+        <button id="ventBtn" class="action-btn">ЛЮК💨</button>
+        <button id="sabotageBtn" class="action-btn">SABOTAGE</button>
+    </div>
+</div>
+
+            <!-- Модальное окно задания -->
+            <div id="taskModal" class="modal">
+                <div class="modal-content">
+                    <h3>Задание</h3>
+                    <div class="task-description" id="taskDescription"></div>
+                    <div class="task-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="taskProgressBar"></div>
+                        </div>
+                        <span id="taskProgressText">0%</span>
+                    </div>
+                    <button id="cancelTaskBtn">Отмена</button>
+                </div>
+            </div>
+
+<!-- Модальное окно собрания с чатом -->
+<div id="meetingModal" class="modal">
+    <div class="modal-content">
+        <h3>Экстренное собрание</h3>
+        <div class="meeting-info">
+            <div>Вызвал: <span id="meetingStarter"></span></div>
+            <div>Причина: <span id="meetingReason"></span></div>
+            <div>Время обсуждения: <span id="meetingTimer">15</span>сек</div>
+        </div>
+        
+        <!-- Чат обсуждения -->
+        <div class="chat-container">
+            <div id="meetingChatMessages" class="chat-messages"></div>
+            <div class="chat-input">
+                <input type="text" id="meetingChatInput" placeholder="Обсудите подозрения с игроками...">
+                <button onclick="sendMeetingChatMessage()">📤</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно голосования с чатом -->
+<div id="votingModal" class="modal">
+    <div class="modal-content">
+        <h3>Голосование</h3>
+        <div>Время: <span id="votingTimer">30</span>сек</div>
+        
+        <!-- Чат голосования -->
+        <div class="chat-container">
+            <div id="votingChatMessages" class="chat-messages"></div>
+            <div class="chat-input">
+                <input type="text" id="votingChatInput" placeholder="Обсудите кого выгонять...">
+                <button onclick="sendVotingChatMessage()">📤</button>
+            </div>
+        </div>
+        
+        <select id="voteOptions" class="vote-select">
+            <option value="skip">Пропустить голосование</option>
+        </select>
+        <button id="voteButton" class="menu-btn">Проголосовать</button>
+    </div>
+</div>
+
+            <div id="votingModal" class="modal">
+            <!-- Модальное окно результатов -->
+            <div id="meetingResults" class="modal">
+                <div class="modal-content">
+                    <h3>Результаты голосования</h3>
+                    <div id="resultsText"></div>
+                </div>
+            </div>
+
+            <!-- Модальное окно окончания игры -->
+            <div id="gameOverModal" class="modal">
+                <div class="modal-content">
+                    <h3 id="gameOverTitle">Игра окончена</h3>
+                    <div id="gameOverMessage"></div>
+                    <button id="returnToLobbyBtn" class="menu-btn">Вернуться в лобби</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+    <script src="/static/game.js"></script>
+    <script>
+        // Загружаем список доступных карт
+        fetch('/api/maps')
+            .then(response => response.json())
+            .then(data => {
+                const mapSelect = document.getElementById('mapSelect');
+                data.maps.forEach(mapName => {
+                    const option = document.createElement('option');
+                    option.value = mapName;
+                    option.textContent = mapName;
+                    mapSelect.appendChild(option);
+                });
+            })
+            .catch(error => console.error('Ошибка загрузки карт:', error));
+
+        document.getElementById('createBtn').addEventListener('click', () => {
+            const playerName = document.getElementById('playerName').value || 'Player';
+            const mapName = document.getElementById('mapSelect').value;
+            socket.emit('create_lobby', { 
+                player_name: playerName,
+                map_name: mapName
+            });
+        });
+
+        // Обработка загрузки карты в лобби
+        document.getElementById('uploadMapBtn').addEventListener('click', () => {
+            document.getElementById('mapFileInput').click();
+        });
+
+        document.getElementById('mapFileInput').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file && file.type === 'application/json') {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const mapData = JSON.parse(e.target.result);
+                        // Отправляем карту на сервер
+                        socket.emit('upload_custom_map', { 
+                            map_data: mapData,
+                            map_name: mapData.name || file.name.replace('.json', '')
+                        });
+                    } catch (error) {
+                        document.getElementById('mapUploadStatus').textContent = 'Ошибка чтения файла';
+                    }
+                };
+                reader.readAsText(file);
+            }
+        });
+
+        // Socket обработчики для загрузки карт
+        socket.on('custom_map_uploaded', function(data) {
+            document.getElementById('mapUploadStatus').textContent = 'Карта загружена успешно!';
+            document.getElementById('mapName').textContent = data.map_name;
+        });
+
+        socket.on('custom_map_error', function(data) {
+            document.getElementById('mapUploadStatus').textContent = 'Ошибка: ' + data.message;
+        });
+
+        // Показываем секцию загрузки только для хоста
+        socket.on('lobby_created', function(data) {
+            document.getElementById('mapUploadSection').style.display = 'block';
+        });
+
+        socket.on('lobby_joined', function(data) {
+            document.getElementById('mapUploadSection').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
